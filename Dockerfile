@@ -1,19 +1,14 @@
-FROM python:3.10-slim
-
-# Set the working directory inside the container
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 LIBRARY_DIR=/app/data
 WORKDIR /app
-
-# Copy requirements 
 COPY requirements.txt .
-
-# Install dependencies
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy the rest of the application code
-COPY src/ ./src/
-
-# Expose the port Streamlit runs on
+# The processor-only build of PyTorch is far smaller than the default one.
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -r requirements.txt
+COPY app.py agent.py library.py ./
+COPY sample/ sample/
+RUN useradd --create-home --uid 1000 appuser && mkdir data && chown 1000:1000 data
+USER 1000
+VOLUME /app/data
 EXPOSE 8501
-
-# Command to run the Streamlit application
-CMD ["streamlit", "run", "src/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+HEALTHCHECK CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.headless=true"]
