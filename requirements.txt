@@ -1,18 +1,11 @@
-# GenAI & RAG Core
-langchain
-langchain-community
-langchain-chroma
-langchain-huggingface
-langchain-groq
-pypdf
-sentence-transformers
-chromadb
-
-# Agentic AI
-langgraph
-duckduckgo-search
-
-# App & DevOps Tools
-streamlit
-python-dotenv
-pytest
+streamlit>=1.40,<2
+langchain>=1.0,<2
+ddgs>=9.0
+langchain-core>=1.0,<2
+langchain-chroma>=1.0,<2
+langchain-huggingface>=1.0,<2
+langchain-groq>=1.0,<2
+langchain-text-splitters>=1.0,<2
+sentence-transformers>=3.0
+pypdf>=5.0
+python-dotenv>=1.0
